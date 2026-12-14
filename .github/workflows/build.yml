@@ -56,13 +56,9 @@ jobs:
       - name: Prepare Android SDK and NDK
         working-directory: sigrok-util/cross-compile/android
         run: |
+          export ANDROID_NDK_ROOT="$HOME/android/android-ndk-r10e"
           chmod +x sigrok-cross-android
           ./sigrok-cross-android prepare
-
-      - name: Build PulseView APK
-        working-directory: sigrok-util/cross-compile/android
-        run: |
-          ./sigrok-cross-android
 
       - name: Upload APK
         if: always()
