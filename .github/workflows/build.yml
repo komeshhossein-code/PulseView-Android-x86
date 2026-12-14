@@ -1,0 +1,16 @@
+name: Android x86 Build Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check build environment
+        run: |
+          echo "GitHub Actions is working"
+          echo "Checking Android x86 build requirements"
+          uname -a
+          echo "Build environment ready"
