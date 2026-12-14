@@ -1,16 +1,36 @@
-name: Android x86 Build Check
+
+name: Inspect Android Build Environment
 
 on:
   workflow_dispatch:
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  inspect:
+    runs-on: ubuntu-22.04
 
     steps:
-      - name: Check build environment
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download sigrok-util
         run: |
-          echo "GitHub Actions is working"
-          echo "Checking Android x86 build requirements"
-          uname -a
-          echo "Build environment ready"
+          git clone --depth=1 https://github.com/sigrokproject/sigrok-util.git
+
+      - name: Inspect Android files
+        run: |
+          cd sigrok-util
+          echo "=== ANDROID DIRECTORY ==="
+          ls -la cross-compile/android
+
+          echo "=== FILE LIST ==="
+          find cross-compile/android -maxdepth 2 -type f
+
+          echo "=== ANDROID README ==="
+          if [ -f cross-compile/android/README ]; then
+            cat cross-compile/android/README
+          fi
+
+          echo "=== BUILD SCRIPT ==="
+          if [ -f cross-compile/android/sigrok-cross-android ]; then
+            sed -n '1,260p' cross-compile/android/sigrok-cross-android
+          fi
