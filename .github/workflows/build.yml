@@ -48,7 +48,7 @@ jobs:
           sed -i \
             's|^REPO_BASE=.*|REPO_BASE="https://github.com/sigrokproject"|' \
             sigrok-cross-android
-
+          sed -i '/config\.git/c\git clone --depth=1 git://git.git.savannah.gnu.org/config.git' sigrok-cross-android
           echo "Checking x86 configuration:"
           grep -E '^(TOOLCHAIN=|TOOLCHAIN_TRIPLET=|REPO_BASE=)' \
             sigrok-cross-android
